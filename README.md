@@ -140,7 +140,7 @@ computer is on which port. Use the full path, because launchers don't read your 
 `kvm switch 1|2` is there if you want a fixed target instead.
 
 - **Tinycast:** add a custom command that runs the line above and give it a hotkey (for
-  example Hyper+K).
+  example Hyper+Tab).
 - **Raycast:** create a Script Command (`@raycast.mode silent`) that runs the line above, then
   give it a hotkey in Raycast settings.
 
