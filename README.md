@@ -167,3 +167,7 @@ script records `kvm record` output, the agent's log and the `pmset` log into
 - Tested on Apple silicon with macOS 27 and the Cable Matters 201478. Other KVMs built on the
   VIA VL822 may use the same protocol, but none have been tested.
 - The tool is unofficial and not affiliated with Cable Matters or VIA Labs.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
