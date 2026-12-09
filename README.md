@@ -5,8 +5,8 @@ HDMI monitor, shared USB). It does two things:
 
 - **Wakes a lid-closed Mac when the KVM switches back to it.** Without this the Mac only
   half-wakes and you have to press a key.
-- **Switches the KVM from the command line** (`kvm switch 1|2|toggle`), so you can bind
-  switching to a hotkey without the vendor app.
+- **Switches the KVM from the command line** (`kvm switch toggle`, or `1|2`), so one
+  hotkey flips between the two Macs without the vendor app.
 
 It is one universal binary (Swift and C, arm64 and x86_64, macOS 13 or later) with no
 dependencies.
@@ -128,21 +128,24 @@ it also posts a macOS notification, because the hotkey app would otherwise hide 
 
 ## Hotkeys
 
-Bind a hotkey to the commands in any launcher that runs shell commands. Use the full path,
-because launchers don't read your shell's `PATH`:
+Bind one hotkey, on both Macs, to toggle:
 
 ```
-~/.local/bin/kvm switch 1
-~/.local/bin/kvm switch 2
+~/.local/bin/kvm switch toggle
 ```
 
-- **Tinycast:** add a custom command for each and assign a hotkey (for example Hyper+1 and
-  Hyper+2).
+The keyboard sits on the KVM, so the Mac that gets the key press is always the one that has
+the KVM right now. Toggle sends the KVM to the other Mac, so you never need to remember which
+computer is on which port. Use the full path, because launchers don't read your shell's `PATH`.
+`kvm switch 1|2` is there if you want a fixed target instead.
+
+- **Tinycast:** add a custom command that runs the line above and give it a hotkey (for
+  example Hyper+K).
 - **Raycast:** create a Script Command (`@raycast.mode silent`) that runs the line above, then
   give it a hotkey in Raycast settings.
 
-Install the tool on both Macs. A hotkey works only on the Mac that currently has the KVM. On
-the other Mac it exits with code 3 and shows a notification.
+If the hotkey somehow fires on the Mac that doesn't have the KVM, `kvm` exits with code 3 and
+shows a notification.
 
 ## Testing
 
